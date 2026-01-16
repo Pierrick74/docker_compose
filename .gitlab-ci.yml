@@ -19,8 +19,8 @@ deploy_staging:
     # Login to registry
     - ssh ubuntu@51.15.211.182 "sudo docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
 
-    # Copy compose file to server
-    - scp compose.yaml ubuntu@51.15.211.182:~/artichaut/
+    # Copy compose files to server
+    - scp compose.yaml compose.ci.yaml ubuntu@51.15.211.182:~/artichaut/
 
     # Set environment variables on server
     - ssh ubuntu@51.15.211.182 "cat > ~/artichaut/.env << EOF
@@ -32,5 +32,5 @@ MYSQL_PASSWORD=$MYSQL_PASSWORD
 EOF"
 
     # Deploy with docker compose
-    - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose pull"
-    - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose up -d"
+    - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose -f compose.yaml -f compose.ci.yaml pull"
+    - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose -f compose.yaml -f compose.ci.yaml up -d"

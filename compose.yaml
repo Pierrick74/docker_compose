@@ -8,8 +8,6 @@ services:
       MYSQL_DATABASE: ${MYSQL_DATABASE}
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
-    ports:
-      - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
@@ -21,7 +19,6 @@ services:
       - artichaut-network
 
   front:
-    image: ${CI_REGISTRY}/artichaut-team2/artichaut-front:latest
     container_name: artichaut-front
     restart: unless-stopped
     ports:
@@ -30,7 +27,6 @@ services:
       - artichaut-network
 
   back:
-    image: ${CI_REGISTRY}/artichaut-team2/artichaut-back:latest
     container_name: artichaut-back
     restart: unless-stopped
     ports:
