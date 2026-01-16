@@ -35,6 +35,4 @@ EOF"
     - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose -f compose.yaml -f compose.ci.yaml pull"
     - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose -f compose.yaml -f compose.ci.yaml up -d"
 
-    rules:
-    - if: $CI_COMMIT_BRANCH == "staging"
   
