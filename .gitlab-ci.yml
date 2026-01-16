@@ -23,13 +23,14 @@ deploy_staging:
     - scp compose.yaml compose.ci.yaml ubuntu@51.15.211.182:~/artichaut/
 
     # Set environment variables on server
-    - ssh ubuntu@51.15.211.182 "cat > ~/artichaut/.env << EOF
-CI_REGISTRY=$CI_REGISTRY
-MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD
-MYSQL_DATABASE=$MYSQL_DATABASE
-MYSQL_USER=$MYSQL_USER
-MYSQL_PASSWORD=$MYSQL_PASSWORD
-EOF"
+    - |
+      ssh ubuntu@51.15.211.182 "cat > ~/artichaut/.env << EOF
+      CI_REGISTRY=$CI_REGISTRY
+      MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD
+      MYSQL_DATABASE=$MYSQL_DATABASE
+      MYSQL_USER=$MYSQL_USER
+      MYSQL_PASSWORD=$MYSQL_PASSWORD
+      EOF"
 
     # Deploy with docker compose
     - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose -f compose.yaml -f compose.ci.yaml pull"
