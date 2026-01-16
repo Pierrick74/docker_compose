@@ -10,7 +10,7 @@ deploy_staging:
     - eval $(ssh-agent -s)
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
-    - printf "%s\n" "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519_Gitlab_CICD_Serveur
+    - cp "$SSH_PRIVATE_KEY" ~/.ssh/id_ed25519_Gitlab_CICD_Serveur
     - chmod 600 ~/.ssh/id_ed25519_Gitlab_CICD_Serveur
     - echo "$SSH_PRIVATE_KEY" | head -c 50  # Shows first 50 chars to verify format
     - ssh-add ~/.ssh/id_ed25519_Gitlab_CICD_Serveur
