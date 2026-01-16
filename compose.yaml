@@ -1,7 +1,7 @@
 services:
-
   db:
     image: mysql:8.0
+    container_name: artichaut-db
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
@@ -9,7 +9,7 @@ services:
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     ports:
-      - "3307:3306"
+      - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
@@ -17,6 +17,33 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - artichaut-network
+
+  front:
+    image: ${CI_REGISTRY}/artichaut-team2/artichaut-front:latest
+    container_name: artichaut-front
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    networks:
+      - artichaut-network
+
+  back:
+    image: ${CI_REGISTRY}/artichaut-team2/artichaut-back:latest
+    container_name: artichaut-back
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - artichaut-network
+
+networks:
+  artichaut-network:
+    driver: bridge
 
 volumes:
   mysql_data:

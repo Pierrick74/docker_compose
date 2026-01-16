@@ -1,0 +1,36 @@
+stages:
+  - deploy
+
+deploy_staging:
+  image: alpine:latest
+  stage: deploy
+  before_script:
+    # Setup SSH to connect to server
+    - 'command -v ssh-agent >/dev/null || ( apk add --update openssh )'
+    - eval $(ssh-agent -s)
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - printf "%s\n" "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519_Gitlab_CICD_Serveur
+    - chmod 600 ~/.ssh/id_ed25519_Gitlab_CICD_Serveur
+    - ssh-add ~/.ssh/id_ed25519_Gitlab_CICD_Serveur
+    - ssh-keyscan 51.15.211.182 >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+  script:
+    # Login to registry
+    - ssh ubuntu@51.15.211.182 "sudo docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
+
+    # Copy compose file to server
+    - scp compose.yaml ubuntu@51.15.211.182:~/artichaut/
+
+    # Set environment variables on server
+    - ssh ubuntu@51.15.211.182 "cat > ~/artichaut/.env << EOF
+CI_REGISTRY=$CI_REGISTRY
+MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD
+MYSQL_DATABASE=$MYSQL_DATABASE
+MYSQL_USER=$MYSQL_USER
+MYSQL_PASSWORD=$MYSQL_PASSWORD
+EOF"
+
+    # Deploy with docker compose
+    - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose pull"
+    - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose up -d"
