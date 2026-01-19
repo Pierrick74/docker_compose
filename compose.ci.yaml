@@ -5,4 +5,4 @@ services:
     image: ${CI_REGISTRY}/artichaut-team2/artichaut-front:latest
 
   back:
-    image: ${CI_REGISTRY}/artichaut-team2/artichaut-back:latest
+    image: ${CI_REGISTRY}/artichaut-team2/artichaut_back:latest
