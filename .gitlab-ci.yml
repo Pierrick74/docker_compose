@@ -19,7 +19,7 @@ deploy_staging:
 
 
   script:
-    - echo "Using registry user: $CI_REGISTRY_USER"
+    - 'echo "Using registry user: $CI_REGISTRY_USER"'
     # Login to registry (logout first to clear any stale credentials)
     - ssh ubuntu@51.15.211.182 "sudo docker logout $CI_REGISTRY || true"
 
