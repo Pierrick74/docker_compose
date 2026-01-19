@@ -19,9 +19,12 @@ deploy_staging:
 
 
   script:
-    - ssh ubuntu@51.15.211.182 "sudo docker search registry.gitlab.com/artichaut-team2/ || true"
-    # Login to registry
+    # Login to registry (logout first to clear any stale credentials)
+    - ssh ubuntu@51.15.211.182 "sudo docker logout $CI_REGISTRY || true"
     - ssh ubuntu@51.15.211.182 "sudo docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
+    # Test pull access
+    - ssh ubuntu@51.15.211.182 "sudo docker pull ${CI_REGISTRY}/artichaut-team2/artichaut_back:latest"
+    - ssh ubuntu@51.15.211.182 "sudo docker pull ${CI_REGISTRY}/artichaut-team2/artichaut-front:latest"
 
     # Copy compose files to server
     - scp compose.yaml compose.ci.yaml ubuntu@51.15.211.182:~/artichaut/
