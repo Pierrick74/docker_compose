@@ -12,13 +12,14 @@ deploy_staging:
     - chmod 700 ~/.ssh
     - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519_Gitlab_CICD_Serveur
     - chmod 600 ~/.ssh/id_ed25519_Gitlab_CICD_Serveur
-    - echo "$SSH_PRIVATE_KEY" | head -c 50  # Shows first 50 chars to verify format
     - ssh-add ~/.ssh/id_ed25519_Gitlab_CICD_Serveur
     - ssh-keyscan 51.15.211.182 >> ~/.ssh/known_hosts
     - chmod 644 ~/.ssh/known_hosts
 
 
+
   script:
+    - ssh ubuntu@51.15.211.182 "sudo docker search registry.gitlab.com/artichaut-team2/ || true"
     # Login to registry
     - ssh ubuntu@51.15.211.182 "sudo docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
 
