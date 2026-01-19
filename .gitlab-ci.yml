@@ -21,6 +21,7 @@ deploy_staging:
   script:
     # Login to registry (logout first to clear any stale credentials)
     - ssh ubuntu@51.15.211.182 "sudo docker logout $CI_REGISTRY || true"
+    - echo "Using registry user: $CI_REGISTRY_USER"
     - ssh ubuntu@51.15.211.182 "sudo docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
     # Test pull access
     - ssh ubuntu@51.15.211.182 "sudo docker pull ${CI_REGISTRY}/artichaut-team2/artichaut_back:latest"
