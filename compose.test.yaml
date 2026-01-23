@@ -12,7 +12,8 @@ services:
       MYSQL_USER: artichaut_user
       MYSQL_PASSWORD: artichaut_password
     volumes:
-      - ./sql:/docker-entrypoint-initdb.d
+      - ./sql/01-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./sql/02-input.sql:/docker-entrypoint-initdb.d/02-input.sql:ro
     tmpfs:
       - /var/lib/mysql:size=620M
     healthcheck:
