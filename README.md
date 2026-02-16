@@ -2,6 +2,7 @@
 
 Configuration Docker Compose pour déployer l'application Artichaut (front, back, base de données).
 
+
 ## Structure des fichiers
 
 | Fichier | Description |
