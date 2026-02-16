@@ -1,0 +1,8 @@
+# Override pour le pipeline CI/CD
+# Usage: docker compose -f compose.yaml -f compose.ci.yaml up -d
+services:
+  front:
+    image: ${CI_REGISTRY}/artichaut-team2/artichaut-front:latest
+
+  back:
+    image: ${CI_REGISTRY}/artichaut-team2/artichaut_back:latest
