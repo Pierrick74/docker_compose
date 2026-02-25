@@ -1,4 +1,0 @@
-mysql-connector-python
-pytest
-pytest-html
-faker
