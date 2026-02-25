@@ -1,4 +1,28 @@
 services:
+  traefik:
+    image: traefik:v3.3
+    container_name: artichaut-traefik
+    restart: always
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+      - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
+      - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
+      - "--certificatesresolvers.letsencrypt.acme.httpchallenge=true"
+      - "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web"
+      - "--certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL}"
+      - "--certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - letsencrypt:/letsencrypt
+    networks:
+      - artichaut-network
+
   db:
     image: mysql:8.0
     container_name: artichaut-db
@@ -22,16 +46,24 @@ services:
   front:
     container_name: artichaut-front
     restart: unless-stopped
-    ports:
-      - "3000:80"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.front.rule=Host(`front-2a-staging.le-campus.eu`)"
+      - "traefik.http.routers.front.entrypoints=websecure"
+      - "traefik.http.routers.front.tls.certresolver=letsencrypt"
+      - "traefik.http.services.front.loadbalancer.server.port=80"
     networks:
       - artichaut-network
 
   back:
     container_name: artichaut-back
     restart: unless-stopped
-    ports:
-      - "8080:8080"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.back.rule=Host(`back-2a-staging.le-campus.eu`)"
+      - "traefik.http.routers.back.entrypoints=websecure"
+      - "traefik.http.routers.back.tls.certresolver=letsencrypt"
+      - "traefik.http.services.back.loadbalancer.server.port=8080"
     depends_on:
       db:
         condition: service_healthy
@@ -44,3 +76,4 @@ networks:
 
 volumes:
   mysql_data:
+  letsencrypt:
