@@ -1,0 +1,14 @@
+# Override pour l'exécution locale
+# Usage: docker compose -f compose.yaml -f compose.local.yaml up -d
+services:
+  db:
+    ports:
+      - "3307:3306"
+
+  front:
+    image: registry.gitlab.com/artichaut-team2/artichaut-front:latest
+    ports:
+      - "3001:80"
+
+  back:
+    image: registry.gitlab.com/artichaut-team2/artichaut_back:latest
