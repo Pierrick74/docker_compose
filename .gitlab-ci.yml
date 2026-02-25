@@ -35,8 +35,8 @@ deploy_staging:
     # Create directory on server
     - ssh ubuntu@51.15.211.182 "mkdir -p ~/artichaut"
 
-    # Copy compose files to server
-    - scp compose.yaml compose.ci.yaml ubuntu@51.15.211.182:~/artichaut/
+    # Copy compose file to server
+    - scp compose.yaml ubuntu@51.15.211.182:~/artichaut/
 
     # Set environment variables on server
     - ssh ubuntu@51.15.211.182 "echo 'CI_REGISTRY=${CI_REGISTRY}' > ~/artichaut/.env"
@@ -47,5 +47,5 @@ deploy_staging:
     - ssh ubuntu@51.15.211.182 "echo 'ACME_EMAIL=${ACME_EMAIL}' >> ~/artichaut/.env"
 
     # Deploy with docker compose
-    - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose -f compose.yaml -f compose.ci.yaml pull"
-    - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose -f compose.yaml -f compose.ci.yaml up -d"
+    - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose pull"
+    - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose up -d"

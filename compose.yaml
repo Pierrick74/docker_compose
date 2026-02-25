@@ -44,6 +44,7 @@ services:
       - artichaut-network
 
   front:
+    image: registry.gitlab.com/artichaut-team2/artichaut-front:latest
     container_name: artichaut-front
     restart: unless-stopped
     labels:
@@ -56,8 +57,13 @@ services:
       - artichaut-network
 
   back:
+    image: registry.gitlab.com/artichaut-team2/artichaut_back:latest
     container_name: artichaut-back
     restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://artichaut-db:3306/${MYSQL_DATABASE}
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.back.rule=Host(`back-2a-staging.le-campus.eu`)"
