@@ -64,6 +64,8 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://artichaut-db:3306/${MYSQL_DATABASE}
       SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.back.rule=Host(`back-2a-staging.le-campus.eu`)"
