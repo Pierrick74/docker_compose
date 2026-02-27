@@ -45,6 +45,8 @@ deploy_staging:
     - ssh ubuntu@51.15.211.182 "echo 'MYSQL_USER=${MYSQL_USER}' >> ~/artichaut/.env"
     - ssh ubuntu@51.15.211.182 "echo 'MYSQL_PASSWORD=${MYSQL_PASSWORD}' >> ~/artichaut/.env"
     - ssh ubuntu@51.15.211.182 "echo 'ACME_EMAIL=${ACME_EMAIL}' >> ~/artichaut/.env"
+    - ssh ubuntu@51.15.211.182 "echo 'ADMIN_EMAIL=${ADMIN_EMAIL}' >> ~/artichaut/.env"
+    - ssh ubuntu@51.15.211.182 "echo 'ADMIN_PASSWORD=${ADMIN_PASSWORD}' >> ~/artichaut/.env"
 
     # Deploy with docker compose
     - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose pull"
