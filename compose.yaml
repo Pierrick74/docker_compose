@@ -66,6 +66,8 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
       ADMIN_EMAIL: ${ADMIN_EMAIL}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    volumes:
+      - /srv/artichaut/uploads:/app/uploads
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.back.rule=Host(`back-2a-staging.le-campus.eu`)"
