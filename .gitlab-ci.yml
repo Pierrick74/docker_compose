@@ -19,35 +19,35 @@ deploy_staging:
     - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519_Gitlab_CICD_Serveur
     - chmod 600 ~/.ssh/id_ed25519_Gitlab_CICD_Serveur
     - ssh-add ~/.ssh/id_ed25519_Gitlab_CICD_Serveur
-    - ssh-keyscan 51.15.211.182 >> ~/.ssh/known_hosts
+    - ssh-keyscan front-2a-staging.le-campus.eu >> ~/.ssh/known_hosts
     - chmod 644 ~/.ssh/known_hosts
 
   script:
     - 'echo "Using registry user: $CI_REGISTRY_USER"'
     # Login to registry (logout first to clear any stale credentials)
-    - ssh ubuntu@51.15.211.182 "sudo docker logout $CI_REGISTRY || true"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "sudo docker logout $CI_REGISTRY || true"
 
-    - ssh ubuntu@51.15.211.182 "sudo docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "sudo docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
     # Pull images
-    - ssh ubuntu@51.15.211.182 "sudo docker pull ${CI_REGISTRY}/artichaut-team2/artichaut_back:latest"
-    - ssh ubuntu@51.15.211.182 "sudo docker pull ${CI_REGISTRY}/artichaut-team2/artichaut-front:latest"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "sudo docker pull ${CI_REGISTRY}/artichaut-team2/artichaut_back:latest"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "sudo docker pull ${CI_REGISTRY}/artichaut-team2/artichaut-front:latest"
 
     # Create directory on server
-    - ssh ubuntu@51.15.211.182 "mkdir -p ~/artichaut"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "mkdir -p ~/artichaut"
 
     # Copy compose file to server
-    - scp compose.yaml ubuntu@51.15.211.182:~/artichaut/
+    - scp compose.yaml ubuntu@front-2a-staging.le-campus.eu:~/artichaut/
 
     # Set environment variables on server
-    - ssh ubuntu@51.15.211.182 "echo 'CI_REGISTRY=${CI_REGISTRY}' > ~/artichaut/.env"
-    - ssh ubuntu@51.15.211.182 "echo 'MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}' >> ~/artichaut/.env"
-    - ssh ubuntu@51.15.211.182 "echo 'MYSQL_DATABASE=${MYSQL_DATABASE}' >> ~/artichaut/.env"
-    - ssh ubuntu@51.15.211.182 "echo 'MYSQL_USER=${MYSQL_USER}' >> ~/artichaut/.env"
-    - ssh ubuntu@51.15.211.182 "echo 'MYSQL_PASSWORD=${MYSQL_PASSWORD}' >> ~/artichaut/.env"
-    - ssh ubuntu@51.15.211.182 "echo 'ACME_EMAIL=${ACME_EMAIL}' >> ~/artichaut/.env"
-    - ssh ubuntu@51.15.211.182 "echo 'ADMIN_EMAIL=${ADMIN_EMAIL}' >> ~/artichaut/.env"
-    - ssh ubuntu@51.15.211.182 "echo 'ADMIN_PASSWORD=${ADMIN_PASSWORD}' >> ~/artichaut/.env"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "echo 'CI_REGISTRY=${CI_REGISTRY}' > ~/artichaut/.env"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "echo 'MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}' >> ~/artichaut/.env"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "echo 'MYSQL_DATABASE=${MYSQL_DATABASE}' >> ~/artichaut/.env"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "echo 'MYSQL_USER=${MYSQL_USER}' >> ~/artichaut/.env"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "echo 'MYSQL_PASSWORD=${MYSQL_PASSWORD}' >> ~/artichaut/.env"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "echo 'ACME_EMAIL=${ACME_EMAIL}' >> ~/artichaut/.env"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "echo 'ADMIN_EMAIL=${ADMIN_EMAIL}' >> ~/artichaut/.env"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "echo 'ADMIN_PASSWORD=${ADMIN_PASSWORD}' >> ~/artichaut/.env"
 
     # Deploy with docker compose
-    - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose pull"
-    - ssh ubuntu@51.15.211.182 "cd ~/artichaut && sudo docker compose up -d"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "cd ~/artichaut && sudo docker compose pull"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "cd ~/artichaut && sudo docker compose up -d"
