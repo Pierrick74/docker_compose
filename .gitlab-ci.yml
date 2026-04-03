@@ -47,6 +47,7 @@ deploy_staging:
     - ssh ubuntu@front-2a-staging.le-campus.eu "echo 'ACME_EMAIL=${ACME_EMAIL}' >> ~/artichaut/.env"
     - ssh ubuntu@front-2a-staging.le-campus.eu "echo 'ADMIN_EMAIL=${ADMIN_EMAIL}' >> ~/artichaut/.env"
     - ssh ubuntu@front-2a-staging.le-campus.eu "echo 'ADMIN_PASSWORD=${ADMIN_PASSWORD}' >> ~/artichaut/.env"
+    - ssh ubuntu@front-2a-staging.le-campus.eu "echo 'STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}' >> ~/artichaut/.env"
 
     # Deploy with docker compose
     - ssh ubuntu@front-2a-staging.le-campus.eu "cd ~/artichaut && sudo docker compose pull"
