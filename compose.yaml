@@ -27,6 +27,7 @@ services:
     image: mysql:8.0
     container_name: artichaut-db
     restart: always
+    command: --skip-log-bin
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
